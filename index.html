@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <title>Домашня кухня</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(255, 238, 205, 0.9), transparent 34%),
+        linear-gradient(180deg, #fff7ed 0%, #fffaf3 45%, #f8ead8 100%);
+      color: #2b1b12;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.18;
+      background-image:
+        linear-gradient(45deg, transparent 46%, rgba(123, 49, 18, .18) 47%, transparent 48%),
+        linear-gradient(-45deg, transparent 46%, rgba(123, 49, 18, .12) 47%, transparent 48%);
+      background-size: 38px 38px;
+      z-index: -1;
+    }
+
+    .screen {
+      display: none;
+      min-height: 100vh;
+      animation: fade 0.25s ease-in-out;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      padding: 28px 18px 22px;
+      text-align: center;
+      background:
+        linear-gradient(135deg, rgba(124, 52, 24, .92), rgba(205, 116, 42, .82)),
+        linear-gradient(90deg, #7a3218, #d87a2d);
+      color: #fffaf2;
+      border-bottom-left-radius: 34px;
+      border-bottom-right-radius: 34px;
+      box-shadow: 0 12px 30px rgba(84, 35, 15, .23);
+    }
+
+    .logo {
+      width: 132px;
+      height: 132px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid rgba(255,255,255,.9);
+      background: white;
+      box-shadow: 0 12px 24px rgba(0,0,0,.22);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 8vw, 58px);
+      line-height: 1;
+      letter-spacing: .2px;
+      margin-bottom: 12px;
+    }
+
+    .tagline {
+      max-width: 680px;
+      margin: 0 auto 14px;
+      font-size: 17px;
+      line-height: 1.45;
+      opacity: .96;
+    }
+
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .16);
+      border: 1px solid rgba(255, 255, 255, .25);
+      backdrop-filter: blur(6px);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .container {
+      width: min(1050px, 100%);
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    .menu-title {
+      text-align: center;
+      margin: 12px 0 20px;
+      color: #633014;
+      font-size: 28px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .category-btn {
+      width: 100%;
+      min-height: 92px;
+      border: 0;
+      border-radius: 24px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, .82);
+      color: #3b2215;
+      padding: 18px 14px;
+      font-size: 18px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(83, 43, 20, .13);
+      border: 1px solid rgba(194, 115, 46, .22);
+      transition: .2s;
+    }
+
+    .category-btn span {
+      display: block;
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    .category-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(83, 43, 20, .18);
+      background: #fff;
+    }
+
+    .page-head {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(255, 248, 240, .95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(134, 75, 31, .12);
+      padding: 12px 16px;
+    }
+
+    .page-head-inner {
+      width: min(1050px, 100%);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mini-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      color: #633014;
+    }
+
+    .mini-brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .back-btn {
+      border: 0;
+      cursor: pointer;
+      background: #7f3a1c;
+      color: #fffaf2;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-weight: 800;
+      box-shadow: 0 8px 18px rgba(83, 43, 20, .16);
+    }
+
+    .category-card {
+      margin-top: 22px;
+      background: rgba(255, 255, 255, .9);
+      border-radius: 30px;
+      padding: 22px;
+      box-shadow: 0 14px 34px rgba(83, 43, 20, .12);
+      border: 1px solid rgba(194, 115, 46, .18);
+    }
+
+    .category-card h2 {
+      text-align: center;
+      color: #703417;
+      font-size: clamp(28px, 7vw, 44px);
+      margin-bottom: 8px;
+    }
+
+    .note {
+      text-align: center;
+      color: #775844;
+      font-size: 15px;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .dish {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px dashed rgba(108, 63, 32, .28);
+      font-size: 18px;
+    }
+
+    .dish:last-child {
+      border-bottom: 0;
+    }
+
+    .dish-name {
+      font-weight: 700;
+    }
+
+    .price {
+      font-weight: 900;
+      color: #7d3518;
+      white-space: nowrap;
+    }
+
+    .no-price {
+      color: #8b715f;
+      font-weight: 800;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 18px;
+      color: #6e513e;
+      font-size: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero {
+        padding-top: 22px;
+        border-bottom-left-radius: 26px;
+        border-bottom-right-radius: 26px;
+      }
+
+      .logo {
+        width: 112px;
+        height: 112px;
+      }
+
+      .category-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .category-btn {
+        min-height: 74px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 12px;
+        text-align: left;
+      }
+
+      .category-btn span {
+        margin: 0;
+      }
+
+      .page-head-inner {
+        align-items: center;
+      }
+
+      .mini-brand strong {
+        display: none;
+      }
+
+      .category-card {
+        padding: 18px 15px;
+        border-radius: 24px;
+      }
+
+      .dish {
+        font-size: 16px;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main id="home" class="screen active">
+    <section class="hero">
+      <img src="logo.png" alt="Логотип Домашня кухня" class="logo" />
+      <h1>Домашня кухня</h1>
+      <p class="tagline">Смачна домашня їжа у Білій Церкві. Традиційні страви щодня, тепло та по-домашньому.</p>
+      <div class="info-row">
+        <div class="pill">📍 Біла Церква, Київська 33</div>
+        <div class="pill">☎ +380635520792</div>
+        <div class="pill">🕗 Без вихідних: 8:00–18:00</div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2 class="menu-title">Меню</h2>
+      <div class="category-grid">
+        <button class="category-btn" onclick="openPage('complex')"><span>🍽️</span>Комплексний обід</button>
+        <button class="category-btn" onclick="openPage('soups')"><span>🥣</span>Перші страви</button>
+        <button class="category-btn" onclick="openPage('garnish')"><span>🍚</span>Гарнір</button>
+        <button class="category-btn" onclick="openPage('meat')"><span>🥘</span>М'ясні страви</button>
+        <button class="category-btn" onclick="openPage('salads')"><span>🥗</span>Салати</button>
+        <button class="category-btn" onclick="openPage('cold')"><span>🧆</span>Холодні страви</button>
+        <button class="category-btn" onclick="openPage('sweet')"><span>🥞</span>Солодкі страви</button>
+        <button class="category-btn" onclick="openPage('drinks')"><span>🥤</span>Напої</button>
+        <button class="category-btn" onclick="openPage('fastfood')"><span>🌯</span>Фаст-Фуд</button>
+      </div>
+    </section>
+  </main>
+
+  <section id="complex" class="screen menu-screen">
+    <div class="page-head"><div class="page-head-inner"><div class="mini-brand"><img src="logo.png" alt=""> <strong>Домашня кухня</strong></div><button class="back-btn" onclick="goHome()">← Назад до меню</button></div></div>
+    <div class="container"><div class="category-card"><h2>Комплексний обід</h2><p class="note">Ціна комплексу — 120 грн</p>
+      <div class="dish"><span class="dish-name">Суп</span><span class="price">25 грн</span></div>
+      <div class="dish"><span class="dish-name">Картопля / каша</span><span class="price">20 грн</span></div>
+      <div class="dish"><span class="dish-name">Биток / котлета</span><span class="price">40 грн</span></div>
+      <div class="dish"><span class="dish-name">Салат</span><span class="price">20 грн</span></div>
+      <div class="dish"><span class="dish-name">Компот</span><span class="price">15 грн</span></div>
+      <div class="dish"><span class="dish-name">Хліб</span><span class="no-price">входить у комплекс</span></div>
+    </div></div>
+  </section>
+
+  <section id="soups" class="screen menu-screen">
+    <div class="page-head"><div class="page-head-inner"><div class="mini-brand"><img src="logo.png" alt=""> <strong>Домашня кухня</strong></div><button class="back-btn" onclick="goHome()">← Назад до меню</button></div></div>
+    <div class="container"><div class="category-card"><h2>Перші страви</h2><p class="note">Ціна вказана за порцію</p>
+      <div class="dish"><span class="dish-name">Суп гороховий</span><span class="price">25 грн</span></div>
+      <div class="dish"><span class="dish-name">Суп гречаний</span><span class="price">25 грн</span></div>
+      <div class="dish"><span class="dish-name">Суп вермішелевий</span><span class="price">25 грн</span></div>
+      <div class="dish"><span class="dish-name">Суп грибний</span><span class="price">40 грн</span></div>
+      <div class="dish"><span class="dish-name">Суп з фрикадельками</span><span class="price">50 грн</span></div>
+      <div class="dish"><span class="dish-name">Борщ червоний / зелений</span><span class="price">40 грн</span></div>
+      <div class="dish"><span class="dish-name">Капусняк</span><span class="price">30 грн</span></div>
+      <div class="dish"><span class="dish-name">Солянка</span><span class="price">50 грн</span></div>
+      <div class="dish"><span class="dish-name">Розсольник</span><span class="price">25 грн</span></div>
+      <div class="dish"><span class="dish-name">Бограч</span><span class="price">70 грн</span></div>
+      <div class="dish"><span class="dish-name">Уха</span><span class="price">25 грн</span></div>
+    </div></div>
+  </section>
+
+  <section id="garnish" class="screen menu-screen">
+    <div class="page-head"><div class="page-head-inner"><div class="mini-brand"><img src="logo.png" alt=""> <strong>Домашня кухня</strong></div><button class="back-btn" onclick="goHome()">← Назад до меню</button></div></div>
+    <div class="container"><div class="category-card"><h2>Гарнір</h2><p class="note">Ціна вказана за 100 грам</p>
+      <div class="dish"><span class="dish-name">Гречка</span><span class="price">20 грн</span></div>
+      <div class="dish"><span class="dish-name">Макарони</span><span class="price">20 грн</span></div>
+      <div class="dish"><span class="dish-name">Булгур</span><span class="price">20 грн</span></div>
+      <div class="dish"><span class="dish-name">Ячна каша</span><span class="price">20 грн</span></div>
+      <div class="dish"><span class="dish-name">Горохова каша</span><span class="price">20 грн</span></div>
+      <div class="dish"><span class="dish-name">Картопля пюре</span><span class="price">30 грн</span></div>
+      <div class="dish"><span class="dish-name">Вермішель по-флотськи</span><span class="price">35 грн</span></div>
+      <div class="dish"><span class="dish-name">Плов</span><span class="price">45 грн</span></div>
+      <div class="dish"><span class="dish-name">Різотто</span><span class="price">45 грн</span></div>
+      <div class="dish"><span class="dish-name">Жаркое</span><span class="price">45 грн</span></div>
+      <div class="dish"><span class="dish-name">Картопля печена</span><span class="price">35 грн</span></div>
+      <div class="dish"><span class="dish-name">Картопля по-селянськи</span><span class="price">35 грн</span></div>
+      <div class="dish"><span class="dish-name">Банош</span><span class="price">50 грн</span></div>
+      <div class="dish"><span class="dish-name">Перловка</span><span class="price">20 грн</span></div>
+      <div class="dish"><span class="dish-name">Рис</span><span class="price">20 грн</span></div>
+      <div class="dish"><span class="dish-name">Куліш</span><span class="price">45 грн</span></div>
+    </div></div>
+  </section>
+
+  <section id="meat" class="screen menu-screen">
+    <div class="page-head"><div class="page-head-inner"><div class="mini-brand"><img src="logo.png" alt=""> <strong>Домашня кухня</strong></div><button class="back-btn" onclick="goHome()">← Назад до меню</button></div></div>
+    <div class="container"><div class="category-card"><h2>М'ясні страви</h2><p class="note">Ціна вказана за 100 грам</p>
+      <div class="dish"><span class="dish-name">Котлета курина</span><span class="price">45 грн</span></div>
+      <div class="dish"><span class="dish-name">Котлета курина з сиром</span><span class="price">55 грн</span></div>
+      <div class="dish"><span class="dish-name">Котлета свинна</span><span class="price">40 грн</span></div>
+      <div class="dish"><span class="dish-name">Котлета рублена “Албанець”</span><span class="price">55 грн</span></div>
+      <div class="dish"><span class="dish-name">Котлета по-київськи</span><span class="price">75 грн</span></div>
+      <div class="dish"><span class="dish-name">Биток свинний / куриний</span><span class="price">65 грн</span></div>
+      <div class="dish"><span class="dish-name">Шніцель</span><span class="price">65 грн</span></div>
+      <div class="dish"><span class="dish-name">Підливка м'ясна</span><span class="price">60 грн</span></div>
+      <div class="dish"><span class="dish-name">М'ясо по-французьки</span><span class="price">75 грн</span></div>
+      <div class="dish"><span class="dish-name">Крученик з салом / сиром</span><span class="price">65 грн</span></div>
+      <div class="dish"><span class="dish-name">Перець фарширований</span><span class="price">50 грн</span></div>
+      <div class="dish"><span class="dish-name">Голубці</span><span class="price">45 грн</span></div>
+      <div class="dish"><span class="dish-name">Тюфтелі</span><span class="price">45 грн</span></div>
+      <div class="dish"><span class="dish-name">Риба смажена</span><span class="price">50 грн</span></div>
+      <div class="dish"><span class="dish-name">Риба по-шведськи</span><span class="price">60 грн</span></div>
+      <div class="dish"><span class="dish-name">Риба з овочами</span><span class="price">60 грн</span></div>
+      <div class="dish"><span class="dish-name">Вареники в асортименті</span><span class="price">15 грн</span></div>
+      <div class="dish"><span class="dish-name">Пельмені в асортименті</span><span class="price">45 грн</span></div>
+      <div class="dish"><span class="dish-name">Жульєн</span><span class="price">30 грн</span></div>
+      <div class="dish"><span class="dish-name">Гречаники</span><span class="price">50 грн</span></div>
+      <div class="dish"><span class="dish-name">Торбинка з грибами, 1 шт.</span><span class="price">70 грн</span></div>
+      <div class="dish"><span class="dish-name">Печінка тушкована</span><span class="price">45 грн</span></div>
+      <div class="dish"><span class="dish-name">Капуста з ребрами</span><span class="price">55 грн</span></div>
+      <div class="dish"><span class="dish-name">Ребра тушковані</span><span class="price">75 грн</span></div>
+      <div class="dish"><span class="dish-name">Бендерики</span><span class="price">55 грн</span></div>
+      <div class="dish"><span class="dish-name">Стегна курячі</span><span class="price">45 грн</span></div>
+      <div class="dish"><span class="dish-name">Курячі гомілки / крила</span><span class="price">35 грн</span></div>
+    </div></div>
+  </section>
+
+  <section id="salads" class="screen menu-screen">
+    <div class="page-head"><div class="page-head-inner"><div class="mini-brand"><img src="logo.png" alt=""> <strong>Домашня кухня</strong></div><button class="back-btn" onclick="goHome()">← Назад до меню</button></div></div>
+    <div class="container"><div class="category-card"><h2>Салати</h2><p class="note">Ціна вказана за 100 грам</p>
+      <div class="dish"><span class="dish-name">Салат майонезний</span><span class="price">50 грн</span></div>
+      <div class="dish"><span class="dish-name">Салат буряковий</span><span class="price">30 грн</span></div>
+      <div class="dish"><span class="dish-name">Салат “Цезар”</span><span class="price">70 грн</span></div>
+      <div class="dish"><span class="dish-name">Морква по-корейськи</span><span class="price">40 грн</span></div>
+      <div class="dish"><span class="dish-name">Вінегрет</span><span class="price">45 грн</span></div>
+      <div class="dish"><span class="dish-name">Шуба</span><span class="price">40 грн</span></div>
+      <div class="dish"><span class="dish-name">Салат “Грецький”</span><span class="price">50 грн</span></div>
+      <div class="dish"><span class="dish-name">Шампіньйони мариновані</span><span class="price">60 грн</span></div>
+      <div class="dish"><span class="dish-name">Баклажани печені</span><span class="price">35 грн</span></div>
+      <div class="dish"><span class="dish-name">Крабовий салат</span><span class="price">60 грн</span></div>
+      <div class="dish"><span class="dish-name">Олів'є</span><span class="price">60 грн</span></div>
+      <div class="dish"><span class="dish-name">Салат “осінній”</span><span class="price">30 грн</span></div>
+      <div class="dish"><span class="dish-name">Салат “весняний”</span><span class="price">40 грн</span></div>
+    </div></div>
+  </section>
+
+  <section id="cold" class="screen menu-screen">
+    <div class="page-head"><div class="page-head-inner"><div class="mini-brand"><img src="logo.png" alt=""> <strong>Домашня кухня</strong></div><button class="back-btn" onclick="goHome()">← Назад до меню</button></div></div>
+    <div class="container"><div class="category-card"><h2>Холодні страви</h2><p class="note">Ціна вказана за 100 грам</p>
+      <div class="dish"><span class="dish-name">Торт печінковий</span><span class="price">35 грн</span></div>
+      <div class="dish"><span class="dish-name">Торт кабачковий</span><span class="price">30 грн</span></div>
+      <div class="dish"><span class="dish-name">Кури гриль</span><span class="price">35 грн</span></div>
+      <div class="dish"><span class="dish-name">Налисник з ікрою / м'ясом</span><span class="price">45 грн</span></div>
+      <div class="dish"><span class="dish-name">Налисник з грибами та сиром</span><span class="price">45 грн</span></div>
+      <div class="dish"><span class="dish-name">Тарталетка: крабові палички, сирочок</span><span class="price">25 грн</span></div>
+    </div></div>
+  </section>
+
+  <section id="sweet" class="screen menu-screen">
+    <div class="page-head"><div class="page-head-inner"><div class="mini-brand"><img src="logo.png" alt=""> <strong>Домашня кухня</strong></div><button class="back-btn" onclick="goHome()">← Назад до меню</button></div></div>
+    <div class="container"><div class="category-card"><h2>Солодкі страви</h2><p class="note">Ціна вказана за 100 грам</p>
+      <div class="dish"><span class="dish-name">Налисники з сиром та маком</span><span class="price">45 грн</span></div>
+      <div class="dish"><span class="dish-name">Сирники</span><span class="price">45 грн</span></div>
+      <div class="dish"><span class="dish-name">Випічка в асортименті</span><span class="no-price">без ціни</span></div>
+    </div></div>
+  </section>
+
+  <section id="drinks" class="screen menu-screen">
+    <div class="page-head"><div class="page-head-inner"><div class="mini-brand"><img src="logo.png" alt=""> <strong>Домашня кухня</strong></div><button class="back-btn" onclick="goHome()">← Назад до меню</button></div></div>
+    <div class="container"><div class="category-card"><h2>Напої</h2><p class="note">Порція 200 мл</p>
+      <div class="dish"><span class="dish-name">Компот</span><span class="price">15 грн</span></div>
+      <div class="dish"><span class="dish-name">Сік</span><span class="price">20 грн</span></div>
+      <div class="dish"><span class="dish-name">Узвар</span><span class="price">15 грн</span></div>
+      <div class="dish"><span class="dish-name">Кисіль</span><span class="price">15 грн</span></div>
+    </div></div>
+  </section>
+
+  <section id="fastfood" class="screen menu-screen">
+    <div class="page-head"><div class="page-head-inner"><div class="mini-brand"><img src="logo.png" alt=""> <strong>Домашня кухня</strong></div><button class="back-btn" onclick="goHome()">← Назад до меню</button></div></div>
+    <div class="container"><div class="category-card"><h2>Фаст-Фуд</h2><p class="note">Ціна за 1 шт., картопля фрі — за 100 г</p>
+      <div class="dish"><span class="dish-name">Шаурма</span><span class="price">130 грн</span></div>
+      <div class="dish"><span class="dish-name">Гамбургер</span><span class="price">100 грн</span></div>
+      <div class="dish"><span class="dish-name">Картопля фрі</span><span class="price">50 грн</span></div>
+      <div class="dish"><span class="dish-name">Хот-дог з копченою сосискою</span><span class="price">70 грн</span></div>
+      <div class="dish"><span class="dish-name">Хот-дог з молочною сосискою</span><span class="price">60 грн</span></div>
+      <div class="dish"><span class="dish-name">Хот-дог з двома сосисками</span><span class="price">80 грн</span></div>
+      <div class="dish"><span class="dish-name">Лаваш з сосискою</span><span class="price">70 грн</span></div>
+      <div class="dish"><span class="dish-name">Лаваш з двома сосисками</span><span class="price">90 грн</span></div>
+      <div class="dish"><span class="dish-name">Лаваш з ковбаскою</span><span class="price">80 грн</span></div>
+    </div></div>
+  </section>
+
+  <div class="footer">© Домашня кухня • Меню для перегляду через QR-код</div>
+
+  <script>
+    const screens = document.querySelectorAll('.screen');
+
+    function openPage(id) {
+      screens.forEach(screen => screen.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      history.pushState({ page: id }, '', '#' + id);
+    }
+
+    function goHome() {
+      screens.forEach(screen => screen.classList.remove('active'));
+      document.getElementById('home').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      history.pushState({ page: 'home' }, '', window.location.pathname);
+    }
+
+    window.addEventListener('popstate', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash && document.getElementById(hash)) {
+        screens.forEach(screen => screen.classList.remove('active'));
+        document.getElementById(hash).classList.add('active');
+      } else {
+        screens.forEach(screen => screen.classList.remove('active'));
+        document.getElementById('home').classList.add('active');
+      }
+    });
+
+    window.addEventListener('load', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash && document.getElementById(hash)) {
+        openPage(hash);
+      }
+    });
+  </script>
+</body>
+</html>
